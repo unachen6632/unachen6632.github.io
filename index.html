@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="陳沅琪 Una Chen — 3 年多平台電商營運與團隊管理經驗 × Python 大數據分析 × AI 應用開發。商研院大數據班排名前三（600 萬筆 Amazon 評論分析）、經濟部 115 年度 AI 新秀計畫實訓，持有 7 張數據、Python 與數位行銷專業證照。" />
+  <title>陳沅琪 Una Chen｜電商營運 × 數據分析 × AI 應用開發</title>
+  <style>
+    /* ==========================================================================
+       1. 設計系統：Light Tech Studio（清爽科技淺色系）
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Segoe UI", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+
+      --bg-base: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F1F5F9;
+
+      --text-main: #0F172A;
+      --text-body: #334155;
+      --text-muted: #64748B;
+
+      --blue: #2563EB;
+      --blue-dark: #1D4ED8;
+      --blue-tint: #EFF6FF;
+      --blue-border: #BFDBFE;
+
+      --cyan: #0284C7;
+      --cyan-tint: #E0F2FE;
+
+      --sand: #B45309;
+      --sand-tint: #FEF3C7;
+      --sand-border: #FDE68A;
+
+      --mint: #059669;
+      --mint-tint: #ECFDF5;
+
+      --border: #E2E8F0;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 32px -8px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 24px 48px -12px rgba(37, 99, 235, 0.14);
+
+      --max-w: 1100px;
+      --nav-h: 64px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 20px);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+      background-size: 24px 24px;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* ==========================================================================
+       2. 懸浮膠囊導覽列
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      padding: 0 16px;
+      margin-top: 12px;
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: var(--nav-h);
+      padding: 0 20px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 9999px;
+      transition: all 0.2s var(--ease);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--blue);
+      background-color: var(--blue-tint);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      transition: all 0.2s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .mobile-btn {
+      display: none;
+      padding: 7px 12px;
+    }
+
+    .mobile-menu {
+      display: none;
+      max-width: var(--max-w);
+      margin: 8px auto 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    .mobile-menu a:hover {
+      background: var(--blue-tint);
+      color: var(--blue);
+    }
+
+    /* ==========================================================================
+       3. Hero 首屏：左側形象照卡片 + 右側介紹與互動視角切換
+       ========================================================================== */
+    .hero {
+      padding: 44px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 368px 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    /* 左側：專業形象照卡片 */
+    .portrait-stage {
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .portrait-card {
+      width: 100%;
+      max-width: 368px;
+      background: linear-gradient(165deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #F1F5F9;
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      transform: translateZ(16px);
+    }
+
+    .portrait-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .portrait-badges {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      transform: translateZ(24px);
+    }
+
+    .p-badge {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 4px;
+      text-align: center;
+      min-width: 0;
+    }
+
+    .p-badge strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .p-badge span {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    /* 右側：主標題與經歷切換器 */
+    .hero-title {
+      font-size: clamp(2.2rem, 4.2vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: var(--blue);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+      font-weight: 700;
+      color: var(--text-body);
+      margin-bottom: 20px;
+    }
+
+    .lens-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+    }
+
+    .lens-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .lens-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .lens-tabs {
+      display: inline-flex;
+      background: var(--bg-soft);
+      padding: 4px;
+      border-radius: 9999px;
+      gap: 4px;
+    }
+
+    .lens-tab {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.2s var(--ease);
+    }
+
+    .lens-tab.active {
+      background: var(--bg-card);
+      color: var(--blue);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .lens-copy {
+      font-size: 0.98rem;
+      color: var(--text-body);
+      line-height: 1.75;
+      min-height: 54px;
+    }
+
+    .lens-copy strong {
+      color: var(--text-main);
+      background: linear-gradient(transparent 62%, #DBEAFE 62%);
+      padding: 0 2px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* 四大關鍵數字卡片列 */
+    .kpi-strip {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s var(--ease);
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue-border);
+    }
+
+    .kpi-card.highlight {
+      background: var(--blue-tint);
+      border-color: var(--blue-border);
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    .kpi-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-body);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       4. 通用區段標題
+       ========================================================================== */
+    .section {
+      padding: 48px 0;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .sec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.06em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sec-hint {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. 專案實績工作台 (Projects Workbench — 2 項專題由近到遠排列)
+       ========================================================================== */
+    .workbench {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .proj-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proj-tab {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      transition: all 0.2s var(--ease);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .proj-tab:hover {
+      border-color: var(--blue-border);
+      transform: translateX(3px);
+    }
+
+    .proj-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.35);
+    }
+
+    .proj-tab-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .proj-tab.active .proj-tab-tag {
+      color: #BAE6FD;
+    }
+
+    .proj-tab-title {
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .proj-tab-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .proj-tab.active .proj-tab-sub {
+      color: #DBEAFE;
+    }
+
+    /* 右側動態展示舞台 */
+    .proj-stage {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-panel {
+      display: none;
+      animation: fadeSlide 0.28s var(--ease);
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: var(--blue-tint);
+      color: var(--blue);
+    }
+
+    .pill-badge.sand {
+      background: var(--sand-tint);
+      color: var(--sand);
+    }
+
+    .pill-badge.mint {
+      background: var(--mint-tint);
+      color: var(--mint);
+    }
+
+    .stage-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      line-height: 1.38;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .fact-box {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .fact-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .fact-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    /* 專案內建互動檢測／分析模組 */
+    .mini-demo {
+      background: #F8FAFC;
+      border: 1px dashed #CBD5E1;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .demo-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .demo-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .demo-btn {
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-body);
+      transition: all 0.18s ease;
+    }
+
+    .demo-btn.active {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .demo-screen {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .meter-track {
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 0.35s var(--ease), background-color 0.35s ease;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stage-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: var(--bg-soft);
+      color: var(--text-body);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. 互動職涯時間軸 (Interactive Career Timeline)
+       ========================================================================== */
+    .timeline-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .t-node {
+      flex: 1;
+      min-width: 176px;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      transition: all 0.2s var(--ease);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .t-node:hover {
+      border-color: var(--blue-border);
+      transform: translateY(-2px);
+    }
+
+    .t-node.active {
+      background: var(--blue-tint);
+      border-color: var(--blue);
+    }
+
+    .t-year {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .t-comp {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .t-subcomp {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-body);
+    }
+
+    .t-role-mini {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    .job-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .job-card {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlide 0.25s var(--ease);
+    }
+
+    .job-card.active,
+    .job-cards.show-all .job-card {
+      display: block;
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .job-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+    }
+
+    .job-date {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-tint);
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+
+    .job-org {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .job-list {
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    .job-list li {
+      margin-bottom: 5px;
+    }
+
+    /* ==========================================================================
+       7. 技能與 7 張證照互動篩選矩陣 + 學歷
+       ========================================================================== */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .s-pill {
+      padding: 6px 13px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      color: var(--text-body);
+      transition: all 0.18s ease;
+    }
+
+    .s-pill.active,
+    .s-pill:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .skill-clusters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .cluster {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-base);
+      transition: all 0.2s ease;
+    }
+
+    .cluster.dimmed {
+      opacity: 0.42;
+    }
+
+    .cluster h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .cert-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .cert-row.dimmed {
+      opacity: 0.38;
+    }
+
+    .cert-row.lit {
+      background: var(--blue-tint);
+      border-color: var(--blue-border);
+    }
+
+    .cert-cat {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .edu-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .edu-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+    }
+
+    .edu-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       8. 關於我三卡 + 精簡現代聯絡頁尾
+       ========================================================================== */
+    .about-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .about-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-q {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .about-h {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .about-p {
+      font-size: 0.9rem;
+      color: var(--text-body);
+      line-height: 1.72;
+    }
+
+    .footer {
+      padding: 36px 0 56px;
+    }
+
+    .contact-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
+      border: 1px solid var(--blue-border);
+      border-radius: 24px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .email-pill-box {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 6px 14px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .email-text {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      user-select: all;
+    }
+
+    .icon-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-body);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: all 0.18s ease;
+    }
+
+    .icon-copy-btn:hover {
+      background: var(--blue-tint);
+      border-color: var(--blue-border);
+      color: var(--blue);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       9. 響應式與列印 PDF
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .workbench,
+      .cred-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portrait-card {
+        max-width: 330px;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-trio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .mobile-btn { display: inline-flex; }
+      .fact-grid,
+      .skill-clusters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #FFFFFF !important; }
+      .topbar, .mobile-menu, .lens-tabs, .demo-btns, .timeline-nav, .skill-filter-bar, .btn, .icon-copy-btn, .toast {
+        display: none !important;
+      }
+      .stage-panel, .job-card {
+        display: block !important;
+        margin-bottom: 14px;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .workbench { grid-template-columns: 1fr !important; }
+      .proj-menu { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部膠囊導覽列 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">UC</span>
+        <span>陳沅琪 Una Chen</span>
+      </a>
+
+      <nav aria-label="主導覽">
+        <ul class="nav-links">
+          <li><a href="#projects" class="nav-link">專案實績</a></li>
+          <li><a href="#experience" class="nav-link">工作經歷</a></li>
+          <li><a href="#credentials" class="nav-link">技能與證照</a></li>
+          <li><a href="#about" class="nav-link">關於我</a></li>
+          <li><a href="#contact" class="nav-link">聯絡</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-cta">
+        <button type="button" class="btn" id="printBtn">存成 PDF</button>
+        <button type="button" class="btn mobile-btn" id="mobileBtn" aria-label="選單">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#projects" class="m-item">專案實績</a>
+      <a href="#experience" class="m-item">工作經歷</a>
+      <a href="#credentials" class="m-item">技能與證照</a>
+      <a href="#about" class="m-item">關於我</a>
+      <a href="#contact" class="m-item">聯絡</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         Hero 首屏：左側形象照卡片 + 右側介紹與互動視角切換
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- 左側：專業形象照卡片 -->
+          <div class="portrait-stage">
+            <div class="portrait-card" id="portraitCard">
+              <div class="portrait-frame">
+                <img class="portrait-img" src="data:image/webp;base64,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" alt="陳沅琪 Una Chen 個人形象照" />
+              </div>
+              <div class="portrait-badges">
+                <div class="p-badge">
+                  <strong>3 年電商</strong>
+                  <span>錯誤率 &lt;10%</span>
+                </div>
+                <div class="p-badge">
+                  <strong>600 萬筆</strong>
+                  <span>商研院前三名</span>
+                </div>
+                <div class="p-badge">
+                  <strong>7 張證照</strong>
+                  <span>數據・程式・行銷</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：主標題與經歷切換器 -->
+          <div>
+            <h1 class="hero-title">你好，我是<span>陳沅琪 Una</span></h1>
+            <p class="hero-sub">3 年多平台電商營運經驗 × 數據分析與 AI 應用開發</p>
+
+            <div class="lens-box">
+              <div class="lens-header">
+                <span class="lens-label">點選檢視經歷重點：</span>
+                <div class="lens-tabs" role="tablist">
+                  <button type="button" class="lens-tab active" data-lens="all">完整經歷</button>
+                  <button type="button" class="lens-tab" data-lens="ops">電商營運與管理</button>
+                  <button type="button" class="lens-tab" data-lens="tech">數據與 AI 專題</button>
+                </div>
+              </div>
+              <p class="lens-copy" id="lensCopy">
+                具備 <strong>3 年電商營運與團隊管理經驗</strong>（SHOPLINE、三商家購、Dcard、foodpanda、Yahoo），並持續精進 <strong>Python 數據分析與 AI 應用開發</strong>。擅長建置標準化 SOP 與自動化流程，降低作業錯誤率並提升整體營運效率。
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">瀏覽專案實績 ↓</a>
+              <a href="https://github.com/unachen6632?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn">GitHub 作品集 ↗</a>
+              <button type="button" class="btn copy-email-btn">複製 Email</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四大核心亮點數字 -->
+        <div class="kpi-strip" id="kpiStrip">
+          <div class="kpi-card" data-group="ops">
+            <div class="kpi-num">3 年</div>
+            <div class="kpi-text">多平台電商營運與 4–9 人團隊管理</div>
+          </div>
+          <div class="kpi-card" data-group="tech">
+            <div class="kpi-num">600 萬筆</div>
+            <div class="kpi-text">Amazon 顧客評論分析（班排名前三）</div>
+          </div>
+          <div class="kpi-card" data-group="tech">
+            <div class="kpi-num">300 小時</div>
+            <div class="kpi-text">經濟部 AI 新秀計畫實戰培訓</div>
+          </div>
+          <div class="kpi-card" data-group="ops">
+            <div class="kpi-num">單日 5 筆</div>
+            <div class="kpi-text">主導加盟展專案現場成交實績</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         1. 專案實績 (#projects — 由近到遠排列，不顯示時間)
+         ==================================================================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">01 / PROJECTS</span>
+            <h2 class="sec-title">專案實績</h2>
+          </div>
+          <span class="sec-hint">依時間由近到遠排列，點選左側專題查看實作內容</span>
+        </div>
+
+        <div class="workbench">
+          <!-- 左側選單（2 項核心專題，由近到遠） -->
+          <div class="proj-menu" role="tablist">
+            <button type="button" class="proj-tab active" data-stage="stage-mvtec">
+              <span class="proj-tab-tag">電腦視覺 AI・GitHub 開源專題</span>
+              <div class="proj-tab-title">01. MVTec AD 工業視覺異常檢測系統</div>
+              <div class="proj-tab-sub">無監督自編碼器自動偵測產線產品瑕疵與異常熱力圖</div>
+            </button>
+
+            <button type="button" class="proj-tab" data-stage="stage-amazon">
+              <span class="proj-tab-tag">商業大數據分析・商研院班排名前三</span>
+              <div class="proj-tab-title">02. 2010–2015 Amazon 顧客評價分析</div>
+              <div class="proj-tab-sub">分析約 600 萬筆顧客評論與交易資料，提出降低負評策略</div>
+            </button>
+          </div>
+
+          <!-- 右側展示舞台 -->
+          <div class="proj-stage">
+            <!-- Stage 1: MVTec AD（最近專題） -->
+            <div class="stage-panel active" id="stage-mvtec">
+              <div>
+                <div class="stage-top">
+                  <span class="pill-badge">經濟部 115 年度 AI 新秀計畫</span>
+                  <span class="pill-badge mint">已開源至 GitHub</span>
+                </div>
+                <h3 class="stage-title">MVTec AD 工業視覺異常檢測系統</h3>
+
+                <div class="fact-grid">
+                  <div class="fact-box">
+                    <div class="fact-label">專案背景</div>
+                    <div class="fact-val">產線實務中難以事先蒐集完整瑕疵樣本，傳統人工目檢容易遺漏細微缺陷。</div>
+                  </div>
+                  <div class="fact-box">
+                    <div class="fact-label">實作方法</div>
+                    <div class="fact-val">使用 PyTorch 建立無監督卷積自編碼器（CAE），僅以良品影像訓練並結合自適應 MSE 誤差閾值與熱力圖定位異常。</div>
+                  </div>
+                  <div class="fact-box">
+                    <div class="fact-label">專案成果</div>
+                    <div class="fact-val">開發 Streamlit 互動檢測介面，支援即時上傳影像並顯示合格（PASS）與異常（NG）判定，完整程式碼開源於 GitHub。</div>
+                  </div>
+                </div>
+
+                <!-- 互動檢測模擬器 -->
+                <div class="mini-demo">
+                  <div class="demo-bar">
+                    <span class="demo-title">互動體驗：模擬產線檢測閾值判定</span>
+                    <div class="demo-btns">
+                      <button type="button" class="demo-btn active" data-mvtec="pass">測試正常瓶身</button>
+                      <button type="button" class="demo-btn" data-mvtec="ng">測試破損瓶身</button>
+                    </div>
+                  </div>
+                  <div class="demo-screen" id="mvtecScreen">
+                    <div style="display:flex; justify-content:space-between; font-weight:800;">
+                      <span>判定結果：<span style="color:#059669;">● 合格 (PASS)</span></span>
+                      <span style="font-family:var(--font-mono); font-size:0.82rem;">重建誤差 0.031（門檻 0.104）</span>
+                    </div>
+                    <div class="meter-track">
+                      <div class="meter-fill" style="width:24%; background:#10B981;"></div>
+                    </div>
+                    <div style="font-size:0.82rem; color:var(--text-muted);">重建影像與輸入影像一致，誤差低於自適應門檻，判定為良品。</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-footer">
+                <div class="tech-tags">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">PyTorch CAE</span>
+                  <span class="tech-tag">OpenCV</span>
+                  <span class="tech-tag">Streamlit</span>
+                </div>
+                <div class="stage-links">
+                  <a href="https://github.com/unachen6632/MVTec-Industrial-Anomaly-Detection-" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    前往 GitHub 查看專題 ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage 2: Amazon 600萬筆顧客評價分析（較早專題） -->
+            <div class="stage-panel" id="stage-amazon">
+              <div>
+                <div class="stage-top">
+                  <span class="pill-badge">商研院 商業大數據人才養成班</span>
+                  <span class="pill-badge sand">班排名前三畢業</span>
+                </div>
+                <h3 class="stage-title">2010–2015 Amazon 以顧客評價資料 提供降低負面評價之關鍵策略</h3>
+
+                <div class="fact-grid">
+                  <div class="fact-box">
+                    <div class="fact-label">專案背景</div>
+                    <div class="fact-val">針對 Amazon 2010–2015 年約 600 萬筆顧客評論與交易資料進行分析，探討營收成長趨勢下潛在的顧客滿意度風險。</div>
+                  </div>
+                  <div class="fact-box">
+                    <div class="fact-label">分析方法</div>
+                    <div class="fact-val">整合 AI 工具與大數據課程所學，於 3 個月內運用 Python 進行資料清洗、情緒分類與負評關鍵字分析。</div>
+                  </div>
+                  <div class="fact-box">
+                    <div class="fact-label">專案成果</div>
+                    <div class="fact-val">歸納影響負評的關鍵因素並提出評價優化策略，作為後續營運改善之依據，最終以班排名前三結訓。</div>
+                  </div>
+                </div>
+
+                <!-- 互動分析步驟檢視器 -->
+                <div class="mini-demo">
+                  <div class="demo-bar">
+                    <span class="demo-title">分析流程拆解：點選查看各階段執行重點</span>
+                    <div class="demo-btns">
+                      <button type="button" class="demo-btn active" data-amz="step1">01. 資料清洗與整合</button>
+                      <button type="button" class="demo-btn" data-amz="step2">02. 情緒與關鍵字模型</button>
+                      <button type="button" class="demo-btn" data-amz="step3">03. 滿意度風險策略</button>
+                    </div>
+                  </div>
+                  <div class="demo-screen" id="amzScreen">
+                    <strong>資料處理（約 600 萬筆）：</strong>運用 Python 清洗 Amazon 2010–2015 年顧客評論與交易紀錄，處理缺失值與欄位格式對齊，建立可分析的結構化資料集。
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-footer">
+                <div class="tech-tags">
+                  <span class="tech-tag">Python</span>
+                  <span class="tech-tag">Pandas</span>
+                  <span class="tech-tag">SQL</span>
+                  <span class="tech-tag">情緒分類與關鍵字分析</span>
+                  <span class="tech-tag">Power BI</span>
+                </div>
+                <div class="stage-links">
+                  <a href="https://canva.link/9rge2ti90ar4tdn" target="_blank" rel="noopener noreferrer" class="btn">
+                    查看專題報告 ↗
+                  </a>
+                  <a href="https://github.com/unachen6632/Amazon-Reviews-Analysis-Portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                    前往 GitHub 查看專題 ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. 互動職涯時間軸 (#experience — 由近到遠)
+         ==================================================================== -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">02 / WORK EXPERIENCE</span>
+            <h2 class="sec-title">工作經歷（點選公司切換）</h2>
+          </div>
+          <button type="button" class="btn" id="toggleAllJobsBtn">一次展開全部 5 段經歷</button>
+        </div>
+
+        <!-- 橫向公司節點列 -->
+        <div class="timeline-nav" role="tablist">
+          <button type="button" class="t-node active" data-job="job-1">
+            <span class="t-year">2025.05–2025.07</span>
+            <div class="t-comp">SHOPLINE</div>
+            <div class="t-role-mini">Merchant Hardware Service Specialist</div>
+          </button>
+
+          <button type="button" class="t-node" data-job="job-2">
+            <span class="t-year">2024.10–2025.02</span>
+            <div class="t-comp">三商家購</div>
+            <div class="t-role-mini">Management Trainee 儲備幹部</div>
+          </button>
+
+          <button type="button" class="t-node" data-job="job-3">
+            <span class="t-year">2023.12–2024.05</span>
+            <div class="t-comp">Dcard 狄卡科技</div>
+            <div class="t-role-mini">E-commerce Sales Assistant</div>
+          </button>
+
+          <button type="button" class="t-node" data-job="job-4">
+            <span class="t-year">2022.09–2023.02</span>
+            <div class="t-comp">foodpanda 富胖達</div>
+            <div class="t-role-mini">Content Executive 網站行銷企劃</div>
+          </button>
+
+          <button type="button" class="t-node" data-job="job-5">
+            <span class="t-year">2021.08–2022.08</span>
+            <div class="t-comp">威策電腦<span class="t-subcomp">（派駐 Yahoo）</span></div>
+            <div class="t-role-mini">行銷業務助理・管理 4–9 人團隊</div>
+          </button>
+        </div>
+
+        <!-- 經歷內容卡片 -->
+        <div class="job-cards" id="jobCards">
+          <article class="job-card active" id="job-1">
+            <div class="job-top">
+              <h3 class="job-title">Merchant Hardware Service Specialist</h3>
+              <span class="job-date">2025.05–2025.07</span>
+            </div>
+            <div class="job-org">商線科技股份有限公司 SHOPLINE｜台北市松山區</div>
+            <ul class="job-list">
+              <li>建立商品 FAQ 與內部 SOP，簡化商家常見問題處理流程，降低重複溝通成本。</li>
+              <li>負責 POS 系統與硬體設備安裝教學，協助商家快速上線並減少初期操作問題。</li>
+              <li>使用 Google Sheets 管理庫存與耗材，提升補貨準確度並提出進貨建議以優化倉儲空間利用率。</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">SHOPLINE POS 系統</span>
+              <span class="tech-tag">Google Sheets</span>
+              <span class="tech-tag">內部 SOP 建置</span>
+            </div>
+          </article>
+
+          <article class="job-card" id="job-2">
+            <div class="job-top">
+              <h3 class="job-title">Management Trainee 儲備幹部</h3>
+              <span class="job-date">2024.10–2025.02</span>
+            </div>
+            <div class="job-org">三商家購股份有限公司｜台北市中山區</div>
+            <ul class="job-list">
+              <li>主導春季加盟展專案（視覺與影片規劃及現場執行），單日促成 5 位加盟成交。</li>
+              <li>提出 LINE OA 自動化建議並被採用，優化加盟商溝通流程並減少人工回覆時間。</li>
+              <li>協作聖誕活動專案，負責人員安排與進度控管，確保活動如期完成。</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">SAP</span>
+              <span class="tech-tag">SEM</span>
+              <span class="tech-tag">LINE OA 自動化</span>
+              <span class="tech-tag">跨職能專案執行</span>
+            </div>
+          </article>
+
+          <article class="job-card" id="job-3">
+            <div class="job-top">
+              <h3 class="job-title">E-commerce Sales Assistant 業務助理</h3>
+              <span class="job-date">2023.12–2024.05</span>
+            </div>
+            <div class="job-org">狄卡科技股份有限公司 Dcard｜台北市大安區</div>
+            <ul class="job-list">
+              <li>培訓並管理 3–5 名實習生，建立訓練與追蹤機制，提升團隊作業穩定度。</li>
+              <li>使用內部分析工具分析熱銷商品趨勢，協助調整活動與商品策略。</li>
+              <li>參與評價優惠活動專案，負責商家溝通與流程優化，確保活動順利執行。</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">Google Workspace</span>
+              <span class="tech-tag">Dcard 自有分析工具</span>
+              <span class="tech-tag">Quip</span>
+              <span class="tech-tag">YAMM</span>
+              <span class="tech-tag">Dcard 後台</span>
+            </div>
+          </article>
+
+          <article class="job-card" id="job-4">
+            <div class="job-top">
+              <h3 class="job-title">Content Executive 網站行銷企劃</h3>
+              <span class="job-date">2022.09–2023.02</span>
+            </div>
+            <div class="job-org">富胖達股份有限公司 foodpanda｜台北市大安區</div>
+            <ul class="job-list">
+              <li>負責商品上架審核與內容維運，確保平台資訊正確與一致。</li>
+              <li>優化商品頁文案與排版，提升頁面可讀性與審核通過率。</li>
+              <li>與業務及商家溝通內容需求，提升上架效率並減少來回修改。</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">Salesforce</span>
+              <span class="tech-tag">Photoshop</span>
+              <span class="tech-tag">foodpanda 後台</span>
+            </div>
+          </article>
+
+          <article class="job-card" id="job-5">
+            <div class="job-top">
+              <h3 class="job-title">行銷業務助理</h3>
+              <span class="job-date">2021.08–2022.08</span>
+            </div>
+            <div class="job-org">威策電腦股份有限公司（委外派駐 Yahoo 香港商雅虎資訊）｜台北市南港區</div>
+            <ul class="job-list">
+              <li>管理 4–9 人團隊，負責日常調度與任務分配，確保作業如期完成。</li>
+              <li>建立培訓 SOP 與教學文件，縮短新人上手時間並降低錯誤發生（錯誤率降至 10% 以下，新人 1–2 週內獨立上線）。</li>
+              <li>執行競品與市場觀察，提供行銷與商品調整參考。</li>
+            </ul>
+            <div class="tech-tags">
+              <span class="tech-tag">Google Workspace</span>
+              <span class="tech-tag">Yahoo 後台</span>
+              <span class="tech-tag">人員管理與 SOP</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. 技能、學歷培訓與 7 張證照 (#credentials)
+         ==================================================================== -->
+    <section id="credentials" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">03 / SKILLS, EDUCATION &amp; CERTIFICATIONS</span>
+            <h2 class="sec-title">專業技能、學歷與證照</h2>
+          </div>
+          <span class="sec-hint">點選分類標籤，可篩選對應技能與 7 張專業證照</span>
+        </div>
+
+        <div class="cred-grid">
+          <!-- 左欄：技能分類 + 學歷與培訓（由近到遠） -->
+          <div class="card-box">
+            <div class="skill-filter-bar">
+              <button type="button" class="s-pill active" data-skill="all">全部顯示</button>
+              <button type="button" class="s-pill" data-skill="data">Python 與數據</button>
+              <button type="button" class="s-pill" data-skill="ai">AI 與電腦視覺</button>
+              <button type="button" class="s-pill" data-skill="ops">營運與 SOP</button>
+              <button type="button" class="s-pill" data-skill="mkt">行銷與設計工具</button>
+            </div>
+
+            <div class="skill-clusters">
+              <div class="cluster" data-scat="data">
+                <h4>數據分析與報表</h4>
+                <div class="tech-tags">
+                  <span class="tech-tag">Python (Pandas)</span>
+                  <span class="tech-tag">SQL / MySQL</span>
+                  <span class="tech-tag">Power BI</span>
+                  <span class="tech-tag">Google Sheets</span>
+                  <span class="tech-tag">SPC / MSA</span>
+                </div>
+              </div>
+
+              <div class="cluster" data-scat="ai">
+                <h4>AI 應用與電腦視覺</h4>
+                <div class="tech-tags">
+                  <span class="tech-tag">PyTorch</span>
+                  <span class="tech-tag">OpenCV</span>
+                  <span class="tech-tag">YOLOv5 / v8</span>
+                  <span class="tech-tag">LangChain / RAG</span>
+                  <span class="tech-tag">ChromaDB</span>
+                </div>
+              </div>
+
+              <div class="cluster" data-scat="ops">
+                <h4>電商營運與管理</h4>
+                <div class="tech-tags">
+                  <span class="tech-tag">SHOPLINE POS</span>
+                  <span class="tech-tag">SAP / SEM</span>
+                  <span class="tech-tag">Salesforce</span>
+                  <span class="tech-tag">LINE OA 自動化</span>
+                  <span class="tech-tag">SOP 建置</span>
+                </div>
+              </div>
+
+              <div class="cluster" data-scat="mkt">
+                <h4>行銷企劃與網頁工具</h4>
+                <div class="tech-tags">
+                  <span class="tech-tag">Git / GitHub</span>
+                  <span class="tech-tag">Streamlit</span>
+                  <span class="tech-tag">HTML / CSS</span>
+                  <span class="tech-tag">Photoshop</span>
+                  <span class="tech-tag">Canva / GA4</span>
+                </div>
+              </div>
+            </div>
+
+            <h3 style="font-size:0.96rem; font-weight:800; margin-bottom:6px;">學歷與培訓（由近到遠）</h3>
+            <div class="edu-item">
+              <div class="edu-title">2026.10–2027.05｜經濟部「115 年度 AI 新秀計畫」</div>
+              <div class="edu-sub">300 小時實訓，實作工業視覺異常檢測（MVTec AD）、RAG 知識庫與 Python 自動化</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-title">2025.09–2025.12｜商研院 商業大數據人才養成班（班排名前三畢業）</div>
+              <div class="edu-sub">精進 SQL、Python、Power BI，完成 Amazon 600 萬筆顧客評價分析專題</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-title">2019.12–2020.03｜臺北醫學大學 藥學系 碩士肄業</div>
+              <div class="edu-sub">訓練邏輯拆解與實驗數據變化敏感度</div>
+            </div>
+            <div class="edu-item">
+              <div class="edu-title">2017.09–2019.06｜長庚科技大學 化妝品應用 二技畢業</div>
+              <div class="edu-sub">英文能力：聽／中等、說／中等、讀／中等、寫／中等</div>
+            </div>
+          </div>
+
+          <!-- 右欄：7 張專業證照 -->
+          <div class="card-box">
+            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:14px;">專業證照（共 7 張）</h3>
+            <div class="cert-grid" id="certGrid">
+              <div class="cert-row" data-ccat="data">
+                <span>01. Python 大數據分析專業人員</span>
+                <span class="cert-cat">數據分析</span>
+              </div>
+              <div class="cert-row" data-ccat="data">
+                <span>02. 程式語言 Python 3</span>
+                <span class="cert-cat">Python</span>
+              </div>
+              <div class="cert-row" data-ccat="data">
+                <span>03. 網頁資料擷取與分析 Python 3</span>
+                <span class="cert-cat">資料擷取</span>
+              </div>
+              <div class="cert-row" data-ccat="ai">
+                <span>04. 軟體開發知識</span>
+                <span class="cert-cat">軟體工程</span>
+              </div>
+              <div class="cert-row" data-ccat="mkt">
+                <span>05. Google 基礎數位行銷資格認證</span>
+                <span class="cert-cat">數位行銷</span>
+              </div>
+              <div class="cert-row" data-ccat="mkt">
+                <span>06. 初階行銷策略分析師</span>
+                <span class="cert-cat">行銷策略</span>
+              </div>
+              <div class="cert-row" data-ccat="mkt">
+                <span>07. 初階行銷溝通專員</span>
+                <span class="cert-cat">行銷溝通</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. 關於我 (#about — 貼近 104 自傳務實敘述)
+         ==================================================================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">04 / ABOUT ME</span>
+            <h2 class="sec-title">關於我</h2>
+          </div>
+        </div>
+
+        <div class="about-trio">
+          <article class="about-card">
+            <span class="about-q">01 / 個人背景</span>
+            <h3 class="about-h">生醫邏輯訓練與三年電商實戰</h3>
+            <p class="about-p">
+              畢業於長庚科技大學化妝品應用學系，並曾於臺北醫學大學藥學碩士班進修，培養邏輯拆解問題與對數據變化的敏感度；隨後在 Yahoo 專案、foodpanda、Dcard、三商家購與 SHOPLINE 累積 3 年電商營運經驗。
+            </p>
+          </article>
+
+          <article class="about-card">
+            <span class="about-q">02 / 核心經驗</span>
+            <h3 class="about-h">SOP 標準化與數據分析能力</h3>
+            <p class="about-p">
+              過去管理 4–9 人團隊時建立培訓 SOP，將作業錯誤率降至 10% 以下並讓新人 1–2 週獨立上線；後續進修商研院大數據班（班排名前三）與經濟部 AI 新秀計畫，強化 Python、SQL、Power BI 與視覺檢測實作。
+            </p>
+          </article>
+
+          <article class="about-card">
+            <span class="about-q">03 / 我能帶來的價值</span>
+            <h3 class="about-h">穩定執行營運並用數據持續優化</h3>
+            <p class="about-p">
+              具備多平台電商操作、跨部門溝通與活動專案推進經驗，能將重複性工作整理為標準流程或自動化工具，協助團隊透過數據觀察提出具體調整方向並提升整體營運效率。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       5. 聯絡區 (#contact — 信箱資訊框內建複製 + 單一主行動按鈕)
+       ==================================================================== -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="contact-banner">
+        <div>
+          <span class="sec-eyebrow">05 / CONTACT</span>
+          <h2 class="sec-title" style="margin-bottom:4px;">聯絡方式</h2>
+          <p style="font-size:0.9rem; color:var(--text-muted);">歡迎透過信箱聯繫面試或專案交流</p>
+
+          <div class="email-pill-box">
+            <span class="email-text">yuanchiympt@gmail.com</span>
+            <button type="button" class="icon-copy-btn copy-email-btn" aria-label="複製電子信箱">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>複製</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-actions">
+          <a href="mailto:yuanchiympt@gmail.com" class="btn btn-primary">寫信聯繫 ↗</a>
+          <a href="https://github.com/unachen6632?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn" aria-label="GitHub 個人頁面">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.4-5.25 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="#top" class="btn">回到頂部 ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">已複製 Email：yuanchiympt@gmail.com</div>
+
+  <script>
+    (function () {
+      "use strict";
+      const EMAIL = "yuanchiympt@gmail.com";
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 2300);
+      }
+
+      /* 1. 一鍵複製 Email */
+      document.querySelectorAll(".copy-email-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(EMAIL).then(function () {
+              showToast("已複製 Email：" + EMAIL);
+            });
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = EMAIL;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast("已複製 Email：" + EMAIL);
+          }
+        });
+      });
+
+      /* 2. Hero 視角切換器 */
+      const lensData = {
+        all: '具備 <strong>3 年電商營運與團隊管理經驗</strong>（SHOPLINE、三商家購、Dcard、foodpanda、Yahoo），並持續精進 <strong>Python 數據分析與 AI 應用開發</strong>。擅長建置標準化 SOP 與自動化流程，降低作業錯誤率並提升整體營運效率。',
+        ops: '具備 3 年多平台電商實務經驗，曾管理 <strong>4–9 人團隊</strong>並建立培訓 SOP，將作業錯誤率降至 <strong>10% 以下</strong>、新人 <strong>1–2 週獨立上線</strong>；主導三商家購春季加盟展<strong>單日促成 5 筆成交</strong>，並導入 LINE OA 自動化優化溝通流程。',
+        tech: '自主進修商研院大數據班（<strong>班排名前三畢業</strong>，分析約 <strong>600 萬筆 Amazon 顧客評論</strong>）與經濟部 AI 新秀計畫實訓（<strong>MVTec AD 工業異常檢測</strong>），持有 <strong>7 張 Python、大數據與行銷專業證照</strong>。'
+      };
+      const lensTabs = document.querySelectorAll(".lens-tab");
+      const lensCopy = document.getElementById("lensCopy");
+      const kpiCards = document.querySelectorAll(".kpi-card");
+
+      lensTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const mode = tab.getAttribute("data-lens");
+          lensTabs.forEach(function (t) { t.classList.remove("active"); });
+          tab.classList.add("active");
+          lensCopy.innerHTML = lensData[mode];
+
+          kpiCards.forEach(function (card) {
+            const grp = card.getAttribute("data-group");
+            card.classList.toggle("highlight", mode !== "all" && grp === mode);
+          });
+        });
+      });
+
+      /* 3. 人像卡片微妙 3D 傾斜互動 */
+      const portraitCard = document.getElementById("portraitCard");
+      if (portraitCard && window.matchMedia("(pointer: fine)").matches) {
+        portraitCard.addEventListener("mousemove", function (e) {
+          const rect = portraitCard.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          portraitCard.style.transform = "rotateY(" + (x * 8).toFixed(1) + "deg) rotateX(" + (-y * 8).toFixed(1) + "deg)";
+        });
+        portraitCard.addEventListener("mouseleave", function () {
+          portraitCard.style.transform = "rotateY(0deg) rotateX(0deg)";
+        });
+      }
+
+      /* 4. 專案實績切換 */
+      const projTabs = document.querySelectorAll(".proj-tab");
+      const stagePanels = document.querySelectorAll(".stage-panel");
+      projTabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const target = tab.getAttribute("data-stage");
+          projTabs.forEach(function (t) { t.classList.remove("active"); });
+          tab.classList.add("active");
+          stagePanels.forEach(function (panel) {
+            panel.classList.toggle("active", panel.id === target);
+          });
+        });
+      });
+
+      /* 4a. MVTec 檢測模擬器 */
+      const mvtecScreen = document.getElementById("mvtecScreen");
+      document.querySelectorAll("[data-mvtec]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-mvtec]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          if (btn.getAttribute("data-mvtec") === "pass") {
+            mvtecScreen.innerHTML = '<div style="display:flex;justify-content:space-between;font-weight:800;"><span>判定結果：<span style="color:#059669;">● 合格 (PASS)</span></span><span style="font-family:var(--font-mono);font-size:0.82rem;">重建誤差 0.031（門檻 0.104）</span></div><div class="meter-track"><div class="meter-fill" style="width:24%;background:#10B981;"></div></div><div style="font-size:0.82rem;color:var(--text-muted);">重建影像與輸入影像一致，誤差低於自適應門檻，判定為良品。</div>';
+          } else {
+            mvtecScreen.innerHTML = '<div style="display:flex;justify-content:space-between;font-weight:800;"><span>判定結果：<span style="color:#DC2626;">▲ 異常預警 (NG)</span></span><span style="font-family:var(--font-mono);font-size:0.82rem;">重建誤差 0.223（門檻 0.104）</span></div><div class="meter-track"><div class="meter-fill" style="width:86%;background:#EF4444;"></div></div><div style="font-size:0.82rem;color:var(--text-muted);">誤差超過門檻，熱力圖自動標示異常區域並提示複檢。</div>';
+          }
+        });
+      });
+
+      /* 4b. Amazon 分析步驟拆解 */
+      const amzMap = {
+        step1: "<strong>資料處理（約 600 萬筆）：</strong>運用 Python 清洗 Amazon 2010–2015 年顧客評論與交易紀錄，處理缺失值與欄位格式對齊，建立可分析的結構化資料集。",
+        step2: "<strong>模型建立：</strong>建立情緒分類與負評關鍵字模型，從大量文字評價中歸納出影響顧客不滿的核心議題與高頻詞彙。",
+        step3: "<strong>策略輸出：</strong>結合交易趨勢評估顧客滿意度風險，產出可執行的評價優化建議與視覺化分析簡報，作為後續產品與營運調整依據。"
+      };
+      const amzScreen = document.getElementById("amzScreen");
+      document.querySelectorAll("[data-amz]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-amz]").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          amzScreen.innerHTML = amzMap[btn.getAttribute("data-amz")];
+        });
+      });
+
+      /* 5. 互動職涯時間軸 */
+      const tNodes = document.querySelectorAll(".t-node");
+      const jobCards = document.querySelectorAll(".job-card");
+      const jobCardsWrap = document.getElementById("jobCards");
+      const toggleAllJobsBtn = document.getElementById("toggleAllJobsBtn");
+
+      tNodes.forEach(function (node) {
+        node.addEventListener("click", function () {
+          jobCardsWrap.classList.remove("show-all");
+          toggleAllJobsBtn.textContent = "一次展開全部 5 段經歷";
+          const targetId = node.getAttribute("data-job");
+          tNodes.forEach(function (n) { n.classList.remove("active"); });
+          node.classList.add("active");
+          jobCards.forEach(function (card) {
+            card.classList.toggle("active", card.id === targetId);
+          });
+        });
+      });
+
+      if (toggleAllJobsBtn) {
+        toggleAllJobsBtn.addEventListener("click", function () {
+          const isAll = jobCardsWrap.classList.toggle("show-all");
+          toggleAllJobsBtn.textContent = isAll ? "切回單間公司檢視" : "一次展開全部 5 段經歷";
+        });
+      }
+
+      /* 6. 技能與 7 張證照連動篩選 */
+      const sPills = document.querySelectorAll(".s-pill");
+      const clusters = document.querySelectorAll(".cluster");
+      const certRows = document.querySelectorAll(".cert-row");
+
+      sPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          const key = pill.getAttribute("data-skill");
+          sPills.forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+
+          clusters.forEach(function (c) {
+            c.classList.toggle("dimmed", key !== "all" && c.getAttribute("data-scat") !== key);
+          });
+
+          certRows.forEach(function (row) {
+            const match = key === "all" || row.getAttribute("data-ccat") === key;
+            row.classList.toggle("dimmed", !match);
+            row.classList.toggle("lit", key !== "all" && match);
+          });
+        });
+      });
+
+      /* 7. 手機選單、導覽高亮與存成 PDF */
+      const mobileBtn = document.getElementById("mobileBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener("click", function () {
+          mobileMenu.classList.toggle("open");
+        });
+        document.querySelectorAll(".m-item").forEach(function (a) {
+          a.addEventListener("click", function () {
+            mobileMenu.classList.remove("open");
+          });
+        });
+      }
+
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const sections = document.querySelectorAll("main section[id], footer[id]");
+      window.addEventListener("scroll", function () {
+        const y = window.scrollY + 140;
+        let cur = "projects";
+        sections.forEach(function (sec) {
+          if (y >= sec.offsetTop) cur = sec.id;
+        });
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + cur);
+        });
+      }, { passive: true });
+
+      document.getElementById("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
